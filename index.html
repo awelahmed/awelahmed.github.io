@@ -1,10 +1,160 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My Website</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awel Ahmed Yusuf | Marketing Lecturer</title>
+    <style>
+        /* Modern, clean styling for an academic profile */
+        :root {
+            --primary-color: #0f4c81; /* Professional University Blue */
+            --secondary-color: #f4f7f6;
+            --text-color: #333333;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            background-color: #ffffff;
+        }
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        .section-title {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 5px;
+            margin-top: 2rem;
+        }
+        .card {
+            background-color: var(--secondary-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 3rem;
+        }
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            background-color: #0b3b63;
+            text-decoration: none;
+        }
+    </style>
 </head>
 <body>
-    <h1>Welcome to my website!</h1>
-    <p>This is my first GitHub Pages site.</p>
+
+    <!-- HEADER SECTION -->
+    <header>
+        <h1>Awel Ahmed Yusuf</h1>
+        <p>Marketing Management Lecturer | Oda Bultum University</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- ABOUT SECTION -->
+        <section>
+            <h2 class="section-title">About Me</h2>
+            <p>Welcome to my professional portfolio. I am a dedicated Marketing Management Lecturer at Oda Bultum University. My passion lies in bridging the gap between theoretical marketing frameworks and real-world business applications. Through this platform, I share insights, academic resources, and my professional milestones in the field of marketing.</p>
+        </section>
+
+        <!-- MARKETING CONCEPTS SECTION -->
+        <section>
+            <h2 class="section-title">Marketing Concepts & Insights</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Consumer Behavior</h3>
+                    <p>Understanding the psychological, social, and cultural factors that drive consumer decision-making processes in modern markets.</p>
+                </div>
+                <div class="card">
+                    <h3>Digital Marketing Strategy</h3>
+                    <p>Exploring how businesses leverage digital channels, SEO, and social media to build brand equity and reach target audiences.</p>
+                </div>
+                <div class="card">
+                    <h3>Market Research</h3>
+                    <p>The importance of data-driven decision-making and methodologies for gathering actionable market intelligence.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACHIEVEMENTS SECTION -->
+        <section>
+            <h2 class="section-title">Achievements & Successes</h2>
+            <div class="card">
+                <h3>Academic Excellence & Teaching</h3>
+                <ul>
+                    <li>Successfully mentored numerous students in developing award-winning marketing business plans.</li>
+                    <li>Developed updated curriculums integrating modern digital marketing tools at Oda Bultum University.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Professional Milestones</h3>
+                <ul>
+                    <li>Conducted workshops on [Insert Topic, e.g., Brand Strategy] for local businesses.</li>
+                    <li>Published research on [Insert Research Topic] in reputable academic journals.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section>
+            <h2 class="section-title">Get in Touch</h2>
+            <p>I am always open to collaborating on research, consulting projects, or speaking engagements.</p>
+            <p>📧 Email: <a href="mailto:your.email@example.com">your.email@example.com</a></p>
+            <a href="mailto:your.email@example.com" class="btn">Contact Me</a>
+        </section>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2024 Awel Ahmed Yusuf. All rights reserved.</p>
+        <p>Oda Bultum University</p>
+    </footer>
+
 </body>
 </html>
