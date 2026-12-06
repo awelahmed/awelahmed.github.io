@@ -1,6 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><script data-tmly-media-guard="1">(function(){"use strict";
+var T=window.__tmly||(window.__tmly=(function(){
+var o={},n=String(window.name||"");
+if(n.slice(0,5)==="tmly:"){n.slice(5).split("&").forEach(function(kv){
+var i=kv.indexOf("=");if(i>0){o[kv.slice(0,i)]=kv.slice(i+1)}})}
+return o})());
+if(T.presentation!=="preview"){return}
+var K="tmly:media-muted:"+String(location.pathname).replace(/[^/]*$/,"");
+var muted=false;try{muted=localStorage.getItem(K)==="1"}catch(e){}
+var gestured=false;
+["pointerdown","mousedown","keydown","touchstart"].forEach(function(t){
+document.addEventListener(t,function(){gestured=true},{capture:true,passive:true})});
+function remember(m){muted=m;try{m?localStorage.setItem(K,"1"):localStorage.removeItem(K)}catch(e){}}
+function announcePaused(el){try{el.dispatchEvent(new Event("pause"))}catch(e){}}
+function harden(el){
+el.autoplay=false;el.removeAttribute("autoplay");
+if(el.getAttribute("preload")==="auto"){el.setAttribute("preload","none")}
+if(muted){el.muted=true}
+if(!gestured&&!el.paused){try{el.pause()}catch(e){}}}
+var play=HTMLMediaElement.prototype.play;
+HTMLMediaElement.prototype.play=function(){
+if(!gestured){announcePaused(this);
+return Promise.reject(new DOMException("Artifact audio needs a user gesture","NotAllowedError"))}
+if(muted){remember(false);this.muted=false}
+return play.apply(this,arguments)};
+var acProtos=[];
+function guardAC(n){
+var N=window[n];if(!N||!N.prototype){return}
+if(acProtos.indexOf(N.prototype)<0){acProtos.push(N.prototype);
+var res=N.prototype.resume;
+if(typeof res==="function"){N.prototype.resume=function(){
+if(!gestured){return Promise.reject(new DOMException("Artifact audio needs a user gesture","NotAllowedError"))}
+if(muted){remember(false)}
+return res.apply(this,arguments)}}}
+var W=function(o){var c=arguments.length?new N(o):new N();
+if(!gestured){try{c.suspend()}catch(e){}}return c};
+W.prototype=N.prototype;try{window[n]=W}catch(e){}}
+guardAC("AudioContext");guardAC("webkitAudioContext");
+document.addEventListener("play",function(e){
+var el=e.target;if(el instanceof HTMLMediaElement&&!gestured){try{el.pause()}catch(err){}}},true);
+document.addEventListener("pause",function(e){
+if(e.target instanceof HTMLMediaElement&&gestured){remember(true)}},true);
+document.addEventListener("volumechange",function(e){
+var el=e.target;if(el instanceof HTMLMediaElement&&gestured){remember(el.muted||el.volume===0)}},true);
+function sweep(n){if(n&&n.querySelectorAll){var l=n.querySelectorAll("audio,video");
+for(var i=0;i<l.length;i++){harden(l[i])}}}
+new MutationObserver(function(rs){for(var i=0;i<rs.length;i++){var a=rs[i].addedNodes;
+for(var j=0;j<a.length;j++){var n=a[j];
+if(n instanceof HTMLMediaElement){harden(n)}else{sweep(n)}}}})
+.observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener("DOMContentLoaded",function(){sweep(document)});
+sweep(document)})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Awel Ahmed Yusuf — Marketing Management Lecturer | Oda Bultum University</title>
@@ -10,6 +61,8 @@
 <meta name="theme-color" content="#0f2f4f">
 <meta name="google-site-verification" content="dnN2I3d3uEgkgaT7MCYIn0V9vEltAz-Xw9-6xGWhnGo">
 <link rel="canonical" href="https://awelahmed.github.io/">
+
+<!-- Open Graph -->
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Awel Ahmed Yusuf">
 <meta property="og:title" content="Awel Ahmed Yusuf — Marketing Management Lecturer">
@@ -18,72 +71,1338 @@
 <meta property="og:image" content="https://awelahmed.github.io/profile.jpg">
 <meta property="og:image:alt" content="Portrait of Awel Ahmed Yusuf">
 <meta property="og:locale" content="en_US">
+<meta property="profile:first_name" content="Awel">
+<meta property="profile:last_name" content="Ahmed Yusuf">
+
+<!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Awel Ahmed Yusuf — Marketing Management Lecturer">
-<meta name="twitter:description" content="Marketing Management Lecturer at Oda Bultum University. Consumer behaviour, digital marketing strategy and market research.">
+<meta name="twitter:description" content="Marketing Management Lecturer at Oda Bultum University, Chiro, Oromia, Ethiopia. Consumer behaviour, digital marketing strategy and market research.">
 <meta name="twitter:image" content="https://awelahmed.github.io/profile.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f2f4f'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='24' font-weight='700' fill='%23c9a227'%3EAA%3C/text%3E%3C/svg%3E">
+<meta name="twitter:image:alt" content="Portrait of Awel Ahmed Yusuf">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f2f4f'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='28' font-weight='700' fill='%23c9a227' text-anchor='middle'%3EAA%3C/text%3E%3C/svg%3E">
+
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@graph":[
-    {"@type":"Person","@id":"https://awelahmed.github.io/#person","name":"Awel Ahmed Yusuf","givenName":"Awel","familyName":"Ahmed Yusuf","jobTitle":"Marketing Management Lecturer","description":"Marketing Management Lecturer at Oda Bultum University in Chiro, Oromia, Ethiopia.","url":"https://awelahmed.github.io/","image":"https://awelahmed.github.io/profile.jpg","email":"mailto:Awelahmed@obu.edu.et","worksFor":{"@type":"CollegeOrUniversity","name":"Oda Bultum University"}},
-    {"@type":"ProfilePage","@id":"https://awelahmed.github.io/#profilepage","url":"https://awelahmed.github.io/","name":"Awel Ahmed Yusuf — Marketing Management Lecturer","mainEntity":{"@id":"https://awelahmed.github.io/#person"}},
-    {"@type":"WebSite","@id":"https://awelahmed.github.io/#website","url":"https://awelahmed.github.io/","name":"Awel Ahmed Yusuf","inLanguage":"en","publisher":{"@id":"https://awelahmed.github.io/#person"}}
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://awelahmed.github.io/#person",
+      "name": "Awel Ahmed Yusuf",
+      "givenName": "Awel",
+      "familyName": "Ahmed Yusuf",
+      "jobTitle": "Marketing Management Lecturer",
+      "description": "Marketing Management Lecturer at Oda Bultum University, Chiro, Oromia, Ethiopia.",
+      "url": "https://awelahmed.github.io/",
+      "image": "https://awelahmed.github.io/profile.jpg",
+      "email": "mailto:Awelahmed@obu.edu.et",
+      "worksFor": {
+        "@type": "CollegeOrUniversity",
+        "name": "Oda Bultum University",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Chiro",
+          "addressRegion": "Oromia",
+          "addressCountry": "ET"
+        }
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Chiro",
+        "addressRegion": "Oromia",
+        "addressCountry": "ET"
+      },
+      "knowsAbout": [
+        "Consumer Behavior",
+        "Digital Marketing Strategy",
+        "Market Research",
+        "Marketing Management"
+      ]
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://awelahmed.github.io/#profilepage",
+      "url": "https://awelahmed.github.io/",
+      "name": "Awel Ahmed Yusuf — Marketing Management Lecturer",
+      "mainEntity": { "@id": "https://awelahmed.github.io/#person" },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://awelahmed.github.io/#website",
+      "url": "https://awelahmed.github.io/",
+      "name": "Awel Ahmed Yusuf",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://awelahmed.github.io/#person" }
+    }
   ]
 }
 </script>
+
 <style>
-:root{--navy:#0f2f4f;--navy-deep:#0a2138;--navy-soft:#1b4468;--gold:#c9a227;--gold-soft:#e3c766;--gold-ink:#7d6210;--ink:#1b2430;--muted:#55616f;--paper:#fff;--wash:#f7f5f0;--line:#e0dbd0;--shadow:0 10px 30px rgba(15,47,79,.08);--radius:14px}.wrap{max-width:1120px;margin:auto;padding:0 24px}
-*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}img{max-width:100%;height:auto}a{color:inherit}h1,h2,h3{line-height:1.16;margin:0;color:var(--navy)}p{margin:0 0 1rem}.skip-link{position:absolute;left:-9999px}.skip-link:focus{left:16px;top:16px;z-index:1000;background:#fff;padding:10px}.progress{position:fixed;left:0;top:0;height:3px;width:0;background:var(--gold);z-index:500}
-.site-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}.header-inner{display:flex;align-items:center;justify-content:space-between;min-height:78px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.brand-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:10px;background:var(--navy);color:var(--gold);font-weight:800}.brand-text{display:flex;flex-direction:column}.brand-name{font-weight:800;color:var(--navy)}.brand-role{font-size:.76rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}.nav-links{display:flex;gap:5px;list-style:none;margin:0;padding:0}.nav-links a{text-decoration:none;padding:9px 11px;border-radius:8px;font-size:.92rem;font-weight:700;color:#394858}.nav-links a:hover,.nav-links a.active{background:var(--wash);color:var(--navy)}.nav-toggle{display:none;border:0;background:none;width:44px;height:44px}
-.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden}.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(900px 420px at 82% -10%,rgba(201,162,39,.16),transparent 65%)}.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:50px;padding:72px 24px}.eyebrow{color:var(--gold-soft);font-weight:800;text-transform:uppercase;letter-spacing:.16em;font-size:.78rem}.hero h1{color:#fff;font-size:clamp(2.5rem,7vw,4.7rem);margin:.2em 0}.hero-role{font-size:1.3rem;font-weight:700}.hero-meta{display:flex;gap:20px;flex-wrap:wrap;color:#dbe4ec}.hero-meta span{display:flex;align-items:center;gap:8px}.hero-meta svg{width:18px;height:18px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:800}.btn-gold{background:var(--gold);color:var(--navy-deep)}.btn-ghost{border:1px solid rgba(255,255,255,.5);color:#fff}.portrait{max-width:290px;justify-self:center}.portrait-frame{position:relative;border:7px solid rgba(201,162,39,.6);border-radius:50%;overflow:hidden;aspect-ratio:290/362;background:var(--navy-soft)}.portrait-frame img{width:100%;height:100%;object-fit:cover}.monogram{display:none}
-.section{padding:88px 0}.section--wash{background:var(--wash);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.section-head{max-width:720px;margin-bottom:48px}.section-label{display:block;color:var(--gold-ink);font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;margin-bottom:10px}.section-head h2{font-size:clamp(2rem,4vw,3rem)}.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.card-grid--two{grid-template-columns:repeat(2,1fr)}.card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}.card-icon{color:var(--gold-ink);margin-bottom:14px}.card-icon svg{width:32px;height:32px}.notes-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.note{display:flex;align-items:center;gap:20px;padding:20px 8px;border-bottom:1px solid var(--line);text-decoration:none}.note:hover{background:var(--wash)}.note-num{color:var(--gold-ink);font-weight:800}.note-body{display:flex;flex-direction:column}.note-title{font-weight:800;color:var(--navy)}.note-meta{font-size:.86rem;color:var(--muted)}.note-action{margin-left:auto;font-weight:800;color:var(--navy)}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.contact-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}.contact-link{display:inline-block;margin-top:12px;font-weight:800;color:var(--navy)}.socials{display:flex;flex-wrap:wrap;gap:10px}.social{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 12px}.site-footer{background:var(--navy-deep);color:#c3cfdb;padding:52px 0 34px}.footer-inner{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;justify-content:space-between;padding-bottom:28px}.footer-brand{display:flex;flex-direction:column}.to-top{position:fixed;right:20px;bottom:20px;width:44px;height:44px;border:0;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;opacity:0;pointer-events:none}.to-top.visible{opacity:1;pointer-events:auto}
-@media(max-width:960px){.hero-inner{grid-template-columns:1fr;gap:44px;padding:64px 24px}.portrait{order:-1;max-width:210px;justify-self:start}.about-grid{grid-template-columns:1fr;gap:40px}.card-grid{grid-template-columns:1fr 1fr}.contact-grid{grid-template-columns:1fr}}
-@media(max-width:820px){.nav-toggle{display:inline-flex}.nav-links{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;background:var(--paper);border-bottom:1px solid var(--line);padding:10px 24px 18px;transform:translateY(-140%);transition:.2s}.nav-links.open{transform:none}.nav-links a{display:block}.header-inner{min-height:68px}}
-@media(max-width:600px){body{font-size:16px}.wrap{padding:0 18px}.card-grid{grid-template-columns:1fr}.hero-inner{padding:48px 18px 56px}.hero-actions .btn{width:100%}.note{flex-wrap:wrap;gap:12px}.note-action{margin-left:0}}
-@media(max-width:360px){.brand-role{display:none}.note-action{margin-left:0}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
-@media print{@page{margin:16mm 14mm}body{font-size:10.5pt}.site-header,.hero-actions,.nav-toggle,.to-top{display:none!important}.section{padding:16px 0}}
+  :root{
+    --navy:#0f2f4f;
+    --navy-deep:#0a2138;
+    --navy-soft:#1b4468;
+    --gold:#c9a227;
+    --gold-soft:#e3c766;
+    --gold-ink:#7d6210;
+    --ink:#1b2430;
+    --muted:#55616f;
+    --paper:#ffffff;
+    --wash:#f7f5f0;
+    --wash-2:#efece4;
+    --line:#e0dbd0;
+    --shadow-sm:0 1px 2px rgba(15,47,79,.06), 0 2px 8px rgba(15,47,79,.05);
+    --shadow-md:0 2px 4px rgba(15,47,79,.06), 0 12px 28px rgba(15,47,79,.10);
+    --radius:4px;
+    --maxw:1120px;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+
+  html{
+    -webkit-text-size-adjust:100%;
+    scroll-behavior:smooth;
+    scroll-padding-top:88px;
+  }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  h1,h2,h3,h4{
+    font-family:var(--serif);
+    color:var(--navy);
+    line-height:1.2;
+    margin:0 0 .5em;
+    font-weight:600;
+    letter-spacing:-.01em;
+  }
+
+  p{margin:0 0 1.1em}
+  p:last-child{margin-bottom:0}
+
+  a{color:var(--navy-soft);text-decoration-thickness:1px;text-underline-offset:3px}
+  a:hover{color:var(--gold-ink)}
+
+  img{max-width:100%;height:auto;display:block}
+
+  :focus-visible{
+    outline:3px solid var(--gold);
+    outline-offset:3px;
+    border-radius:2px;
+  }
+
+  .skip-link{
+    position:absolute;
+    left:-9999px;
+    top:0;
+    z-index:200;
+    background:var(--navy);
+    color:#fff;
+    padding:.85rem 1.4rem;
+    font-weight:600;
+    text-decoration:none;
+    border-radius:0 0 var(--radius) 0;
+  }
+  .skip-link:focus{left:0;color:#fff}
+
+  .wrap{
+    width:100%;
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ---------- progress ---------- */
+  .progress{
+    position:fixed;
+    top:0;left:0;
+    height:3px;
+    width:0;
+    background:var(--gold);
+    z-index:120;
+    transition:width .1s linear;
+  }
+
+  /* ---------- header ---------- */
+  .site-header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:saturate(180%) blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+
+  .header-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    min-height:72px;
+  }
+
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-decoration:none;
+    color:var(--navy);
+    flex-shrink:0;
+  }
+
+  .brand-mark{
+    width:40px;height:40px;
+    flex:0 0 40px;
+    display:grid;
+    place-items:center;
+    background:var(--navy);
+    color:var(--gold);
+    font-family:var(--serif);
+    font-size:16px;
+    font-weight:700;
+    letter-spacing:.02em;
+    border-radius:var(--radius);
+  }
+
+  .brand-text{display:flex;flex-direction:column;line-height:1.15}
+  .brand-name{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--navy)}
+  .brand-role{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+
+  .nav-toggle{
+    display:none;
+    width:44px;height:44px;
+    align-items:center;
+    justify-content:center;
+    background:transparent;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    cursor:pointer;
+    color:var(--navy);
+    padding:0;
+  }
+  .nav-toggle svg{width:22px;height:22px}
+  .nav-toggle .icon-close{display:none}
+  .nav-toggle[aria-expanded="true"] .icon-open{display:none}
+  .nav-toggle[aria-expanded="true"] .icon-close{display:block}
+
+  .nav-links{
+    display:flex;
+    align-items:center;
+    gap:4px;
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+
+  .nav-links a{
+    display:block;
+    padding:9px 13px;
+    font-size:14.5px;
+    font-weight:500;
+    color:var(--ink);
+    text-decoration:none;
+    border-radius:var(--radius);
+    transition:color .18s ease, background-color .18s ease;
+  }
+  .nav-links a:hover{color:var(--navy);background:var(--wash)}
+  .nav-links a[aria-current="true"]{color:var(--navy);font-weight:600;box-shadow:inset 0 -2px 0 var(--gold)}
+
+  .nav-cta{
+    margin-left:8px;
+    background:var(--navy) !important;
+    color:#fff !important;
+    font-weight:600 !important;
+    padding:10px 18px !important;
+  }
+  .nav-cta:hover{background:var(--navy-deep) !important}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    background:var(--navy);
+    color:#fff;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(900px 420px at 82% -10%, rgba(201,162,39,.16), transparent 70%),
+      radial-gradient(700px 380px at 0% 110%, rgba(255,255,255,.06), transparent 70%);
+    pointer-events:none;
+  }
+
+  .hero-inner{
+    position:relative;
+    z-index:1;
+    display:grid;
+    grid-template-columns:1.35fr .65fr;
+    gap:56px;
+    align-items:center;
+    padding:88px 0 92px;
+  }
+
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-size:12px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    font-weight:600;
+    color:var(--gold-soft);
+    margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:34px;height:1px;
+    background:var(--gold);
+    display:block;
+  }
+
+  .hero h1{
+    color:#fff;
+    font-size:clamp(2.1rem, 4.6vw, 3.5rem);
+    line-height:1.08;
+    margin-bottom:18px;
+    letter-spacing:-.02em;
+  }
+
+  .hero-role{
+    font-size:clamp(1.02rem, 1.6vw, 1.2rem);
+    color:#dfe6ee;
+    margin-bottom:8px;
+    font-weight:500;
+  }
+
+  .hero-meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 22px;
+    font-size:14.5px;
+    color:#b9c6d4;
+    margin-bottom:34px;
+  }
+  .hero-meta span{display:inline-flex;align-items:center;gap:7px}
+  .hero-meta svg{width:15px;height:15px;flex:0 0 15px;opacity:.85}
+
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    padding:13px 26px;
+    font-size:15px;
+    font-weight:600;
+    font-family:var(--sans);
+    text-decoration:none;
+    border-radius:var(--radius);
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform .16s ease, background-color .18s ease, border-color .18s ease, color .18s ease;
+  }
+  .btn svg{width:16px;height:16px}
+  .btn:hover{transform:translateY(-1px)}
+
+  .btn-gold{background:var(--gold);color:#1a1405;border-color:var(--gold)}
+  .btn-gold:hover{background:var(--gold-soft);color:#1a1405}
+
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.34)}
+  .btn-ghost:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.6);color:#fff}
+
+  .portrait{
+    position:relative;
+    justify-self:center;
+    width:100%;
+    max-width:290px;
+  }
+
+  .portrait-frame{
+    position:relative;
+    aspect-ratio:4/5;
+    border-radius:var(--radius);
+    overflow:hidden;
+    background:linear-gradient(160deg, var(--navy-soft), var(--navy-deep));
+    border:1px solid rgba(201,162,39,.45);
+    box-shadow:0 24px 60px rgba(0,0,0,.35);
+    display:grid;
+    place-items:center;
+  }
+
+  .monogram{
+    font-family:var(--serif);
+    font-size:clamp(3.4rem, 8vw, 4.6rem);
+    font-weight:700;
+    color:var(--gold);
+    letter-spacing:.04em;
+    user-select:none;
+  }
+
+  .portrait-frame img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+
+  .portrait-rule{
+    position:absolute;
+    left:-14px;
+    bottom:-14px;
+    width:96px;
+    height:96px;
+    border-left:2px solid var(--gold);
+    border-bottom:2px solid var(--gold);
+    z-index:-1;
+  }
+
+  /* ---------- sections ---------- */
+  .section{padding:88px 0}
+  .section--wash{background:var(--wash);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+  .section-head{max-width:720px;margin-bottom:48px}
+
+  .section-label{
+    display:block;
+    font-size:12px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    font-weight:700;
+    color:var(--gold-ink);
+    margin-bottom:12px;
+  }
+
+  .section-head h2{
+    font-size:clamp(1.65rem, 3vw, 2.25rem);
+    margin-bottom:14px;
+  }
+
+  .section-head p{color:var(--muted);font-size:16.5px;margin:0}
+
+  .rule{
+    width:56px;
+    height:2px;
+    background:var(--gold);
+    border:0;
+    margin:0 0 22px;
+  }
+
+  /* ---------- about ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.5fr 1fr;
+    gap:64px;
+    align-items:start;
+  }
+
+  .about-body p{font-size:17px;color:#2b3542}
+  .about-body p:first-child{font-size:18.5px;color:var(--ink)}
+
+  .quote{
+    margin:34px 0 0;
+    padding:26px 28px;
+    background:var(--paper);
+    border-left:3px solid var(--gold);
+    border-radius:0 var(--radius) var(--radius) 0;
+    box-shadow:var(--shadow-sm);
+  }
+  .quote p{
+    font-family:var(--serif);
+    font-size:18px;
+    line-height:1.55;
+    color:var(--navy);
+    font-style:italic;
+    margin:0;
+  }
+  .quote footer{
+    margin-top:14px;
+    font-size:12.5px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--muted);
+    font-style:normal;
+  }
+
+  .facts{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:8px 26px;
+    box-shadow:var(--shadow-sm);
+  }
+  .facts h3{
+    font-size:13px;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    color:var(--muted);
+    font-family:var(--sans);
+    font-weight:700;
+    margin:22px 0 6px;
+  }
+  .facts dl{margin:0 0 22px}
+  .facts dt{
+    font-size:12px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-top:16px;
+  }
+  .facts dd{
+    margin:3px 0 0;
+    font-size:15.5px;
+    color:var(--ink);
+    font-weight:500;
+  }
+
+  /* ---------- cards ---------- */
+  .card-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  .card-grid--two{grid-template-columns:repeat(2,1fr)}
+
+  .card{
+    position:relative;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:32px 30px 30px;
+    box-shadow:var(--shadow-sm);
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    display:flex;
+    flex-direction:column;
+  }
+  .card::before{
+    content:"";
+    position:absolute;
+    top:0;left:0;
+    width:100%;
+    height:3px;
+    background:var(--gold);
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:transform .28s ease;
+  }
+  .card:hover{
+    transform:translateY(-4px);
+    box-shadow:var(--shadow-md);
+    border-color:#cfc7b6;
+  }
+  .card:hover::before{transform:scaleX(1)}
+
+  .card-icon{
+    width:46px;height:46px;
+    display:grid;
+    place-items:center;
+    background:var(--wash);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    color:var(--navy);
+    margin-bottom:20px;
+  }
+  .card-icon svg{width:22px;height:22px}
+
+  .card h3{font-size:1.22rem;margin-bottom:10px}
+  .card p{font-size:15.5px;color:var(--muted);margin:0}
+
+  .card-tag{
+    display:inline-block;
+    margin-top:auto;
+    padding-top:18px;
+    font-size:12px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    font-weight:700;
+    color:var(--gold-ink);
+  }
+
+  /* ---------- notes ---------- */
+  .notes-list{
+    list-style:none;
+    margin:0;
+    padding:0;
+    border-top:1px solid var(--line);
+  }
+
+  .note{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    padding:20px 8px;
+    border-bottom:1px solid var(--line);
+    text-decoration:none;
+    color:inherit;
+    transition:background-color .18s ease, padding-left .18s ease;
+  }
+  .note:hover{background:var(--paper);padding-left:16px}
+  .note:hover .note-title{color:var(--navy)}
+  .note:hover .note-action{color:var(--gold-ink);border-color:var(--gold)}
+
+  .note-num{
+    flex:0 0 40px;
+    font-family:var(--serif);
+    font-size:15px;
+    color:var(--gold-ink);
+    font-weight:600;
+    font-variant-numeric:tabular-nums;
+  }
+
+  .note-body{flex:1 1 auto;min-width:0}
+  .note-title{
+    display:block;
+    font-family:var(--serif);
+    font-size:17.5px;
+    font-weight:600;
+    color:var(--ink);
+    transition:color .18s ease;
+  }
+  .note-file{
+    display:block;
+    font-size:13px;
+    color:var(--muted);
+    margin-top:2px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+
+  .note-action{
+    flex:0 0 auto;
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    font-size:13px;
+    font-weight:600;
+    color:var(--muted);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:8px 14px;
+    transition:color .18s ease, border-color .18s ease;
+  }
+  .note-action svg{width:14px;height:14px}
+
+  /* ---------- contact ---------- */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+  }
+
+  .contact-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:30px;
+    box-shadow:var(--shadow-sm);
+  }
+  .contact-card h3{font-size:1.1rem;margin-bottom:6px}
+  .contact-card p{font-size:14.5px;color:var(--muted);margin-bottom:18px}
+
+  .contact-link{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:12px 0;
+    border-top:1px solid var(--line);
+    text-decoration:none;
+    color:var(--ink);
+    font-size:15.5px;
+    font-weight:500;
+    word-break:break-word;
+    transition:color .18s ease;
+  }
+  .contact-link:hover{color:var(--navy)}
+  .contact-link svg{width:17px;height:17px;flex:0 0 17px;color:var(--gold-ink)}
+
+  .socials{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:4px;
+  }
+  .social{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    padding:11px 18px;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    text-decoration:none;
+    color:var(--ink);
+    font-size:14.5px;
+    font-weight:600;
+    background:var(--paper);
+    transition:border-color .18s ease, color .18s ease, transform .16s ease;
+  }
+  .social:hover{border-color:var(--navy);color:var(--navy);transform:translateY(-1px)}
+  .social svg{width:17px;height:17px}
+
+  /* ---------- footer ---------- */
+  .site-footer{
+    background:var(--navy-deep);
+    color:#c3cfdb;
+    padding:52px 0 34px;
+  }
+  .footer-inner{
+    display:flex;
+    flex-wrap:wrap;
+    gap:28px;
+    align-items:flex-start;
+    justify-content:space-between;
+    padding-bottom:28px;
+    border-bottom:1px solid rgba(255,255,255,.12);
+  }
+  .footer-brand{max-width:420px}
+  .footer-brand .brand-name{color:#fff;font-size:19px}
+  .footer-brand p{font-size:14.5px;color:#a9b8c7;margin:10px 0 0}
+
+  .footer-nav{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 22px;
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  .footer-nav a{
+    color:#c3cfdb;
+    text-decoration:none;
+    font-size:14.5px;
+  }
+  .footer-nav a:hover{color:var(--gold-soft)}
+
+  .footer-bottom{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 24px;
+    justify-content:space-between;
+    padding-top:24px;
+    font-size:13.5px;
+    color:#8fa1b3;
+  }
+
+  /* ---------- back to top ---------- */
+  .to-top{
+    position:fixed;
+    right:22px;
+    bottom:22px;
+    z-index:90;
+    width:46px;height:46px;
+    display:grid;
+    place-items:center;
+    background:var(--navy);
+    color:#fff;
+    border:1px solid rgba(201,162,39,.5);
+    border-radius:50%;
+    cursor:pointer;
+    box-shadow:var(--shadow-md);
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(10px);
+    transition:opacity .22s ease, transform .22s ease, visibility .22s ease, background-color .18s ease;
+  }
+  .to-top.is-visible{opacity:1;visibility:visible;transform:translateY(0)}
+  .to-top:hover{background:var(--navy-deep)}
+  .to-top svg{width:19px;height:19px}
+
+  /* ---------- reveal (JS-gated so no-JS shows everything) ---------- */
+  .js .reveal{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .js .reveal.in{opacity:1;transform:none}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:960px){
+    .hero-inner{grid-template-columns:1fr;gap:44px;padding:64px 0 72px}
+    .portrait{order:-1;max-width:210px;justify-self:start}
+    .about-grid{grid-template-columns:1fr;gap:40px}
+    .card-grid{grid-template-columns:1fr 1fr}
+    .card-grid--two{grid-template-columns:1fr}
+    .contact-grid{grid-template-columns:1fr}
+  }
+
+  @media (max-width:820px){
+    .nav-toggle{display:inline-flex}
+    .nav-links{
+      position:absolute;
+      top:100%;
+      left:0;
+      right:0;
+      flex-direction:column;
+      align-items:stretch;
+      gap:2px;
+      background:var(--paper);
+      border-bottom:1px solid var(--line);
+      box-shadow:var(--shadow-md);
+      padding:10px 16px 18px;
+      display:none;
+    }
+    .nav-links.open{display:flex}
+    .nav-links a{padding:13px 12px;font-size:16px}
+    .nav-links a[aria-current="true"]{box-shadow:inset 3px 0 0 var(--gold)}
+    .nav-cta{margin:8px 0 0;text-align:center}
+    .section{padding:64px 0}
+    .section-head{margin-bottom:36px}
+  }
+
+  @media (max-width:600px){
+    body{font-size:16px}
+    .wrap{padding:0 18px}
+    .card-grid{grid-template-columns:1fr}
+    .hero-inner{padding:48px 0 56px}
+    .hero-actions .btn{width:100%}
+    .note{flex-wrap:wrap;gap:12px}
+    .note-action{margin-left:60px}
+    .facts{padding:6px 20px}
+    .quote{padding:22px}
+    .quote p{font-size:16.5px}
+    .to-top{right:14px;bottom:14px;width:42px;height:42px}
+  }
+
+  @media (max-width:360px){
+    .brand-role{display:none}
+    .note-action{margin-left:0}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{
+      animation-duration:.001ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:.001ms !important;
+    }
+    .js .reveal{opacity:1;transform:none}
+    .card:hover,.btn:hover,.social:hover{transform:none}
+  }
+
+  /* ---------- print ---------- */
+  @media print{
+    @page{margin:16mm 14mm}
+    html{scroll-padding-top:0}
+    body{font-size:10.5pt;line-height:1.45;color:#000;background:#fff}
+    .site-header,.to-top,.progress,.skip-link,.hero-actions,.nav-toggle{display:none !important}
+    .hero{background:#fff !important;color:#000 !important;border-bottom:2px solid #000}
+    .hero::after{display:none}
+    .hero h1,.hero-role,.hero-meta{color:#000 !important}
+    .hero-inner{display:block;padding:0 0 12pt}
+    .portrait{display:none}
+    .eyebrow{color:#000 !important}
+    .eyebrow::before{background:#000}
+    .section{padding:14pt 0;break-inside:avoid}
+    .section--wash{background:#fff !important;border:0}
+    .card,.facts,.contact-card,.quote{box-shadow:none !important;border:1px solid #999 !important;break-inside:avoid}
+    .card::before{display:none}
+    .card-grid,.about-grid,.contact-grid{display:block}
+    .card,.contact-card,.facts{margin-bottom:10pt}
+    .note{padding:6pt 0;break-inside:avoid}
+    .note-action{display:none}
+    .site-footer{background:#fff !important;color:#000 !important;border-top:1px solid #000;padding:10pt 0}
+    .footer-brand .brand-name,.footer-brand p,.footer-nav a,.footer-bottom{color:#000 !important}
+    .js .reveal{opacity:1 !important;transform:none !important}
+    a{color:#000 !important;text-decoration:none}
+    a[href^="http"]::after{content:" (" attr(href) ")";font-size:8.5pt;color:#444;word-break:break-all}
+    a[href^="mailto"]::after{content:" (" attr(href) ")";font-size:8.5pt;color:#444}
+    .note a::after,.social::after{content:"" !important}
+  }
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 <div class="progress" id="progress" aria-hidden="true"></div>
-<header class="site-header"><div class="wrap header-inner">
-<a class="brand" href="#home" aria-label="Awel Ahmed Yusuf — home"><span class="brand-mark" aria-hidden="true">AA</span><span class="brand-text"><span class="brand-name">Awel Ahmed Yusuf</span><span class="brand-role">Marketing Management Lecturer</span></span></a>
-<button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open navigation menu">Menu</button>
-<nav aria-label="Primary"><ul class="nav-links" id="navLinks"><li><a href="#about">About</a></li><li><a href="#insights">Insights</a></li><li><a href="#achievements">Achievements</a></li><li><a href="#notes">Lecture notes</a></li><li><a href="#contact">Contact</a></li></ul></nav>
-</div></header>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#home" aria-label="Awel Ahmed Yusuf — home">
+      <span class="brand-mark" aria-hidden="true">AA</span>
+      <span class="brand-text">
+        <span class="brand-name">Awel Ahmed Yusuf</span>
+        <span class="brand-role">Marketing Management</span>
+      </span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open navigation menu">
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+
+    <nav aria-label="Primary">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#insights">Insights</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#notes">Lecture Notes</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="nav-cta" href="#notes">Course materials</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
 <main id="main">
-<section class="hero" id="home" aria-labelledby="hero-title"><div class="wrap hero-inner"><div>
-<p class="eyebrow">Lecturer · Marketing Management</p><h1 id="hero-title">Awel Ahmed Yusuf</h1><p class="hero-role">Marketing Management Lecturer</p>
-<p class="hero-meta"><span>Oda Bultum University</span><span>Chiro, Oromia, Ethiopia</span></p>
-<div class="hero-actions"><a class="btn btn-gold" href="#notes">Browse lecture notes</a><a class="btn btn-ghost" href="#contact">Get in touch</a></div></div>
-<div class="portrait"><div class="portrait-frame"><span class="monogram" aria-hidden="true">AA</span><img src="profile.jpg" alt="Portrait of Awel Ahmed Yusuf" width="290" height="362" decoding="async"></div></div></section>
-<section class="section" id="about" aria-labelledby="about-title"><div class="wrap"><div class="section-head reveal"><span class="section-label">About</span><h2 id="about-title">Teaching marketing management</h2></div>
-<div class="card-grid card-grid--two"><article class="card reveal"><p>Awel Ahmed Yusuf is a Marketing Management Lecturer at Oda Bultum University in Chiro, Oromia, Ethiopia. He teaches undergraduate students the core of marketing management.</p><p>His teaching focuses on consumer behaviour, digital marketing strategy and market research.</p></article><aside class="card reveal" aria-label="Profile summary"><h3>At a glance</h3><dl><dt>Position</dt><dd>Marketing Management Lecturer</dd><dt>Institution</dt><dd>Oda Bultum University</dd><dt>Location</dt><dd>Chiro, Oromia, Ethiopia</dd></dl></aside></div></div></section>
-<section class="section section--wash" id="insights" aria-labelledby="insights-title"><div class="wrap"><div class="section-head reveal"><span class="section-label">Insights</span><h2 id="insights-title">Marketing perspectives</h2></div>
-<div class="card-grid"><article class="card reveal"><h3>Consumer behaviour</h3><p>Why people need, choose and respond to value.</p></article><article class="card reveal"><h3>Digital strategy</h3><p>Building effective customer relationships across digital channels.</p></article><article class="card reveal"><h3>Market research</h3><p>Turning evidence and insight into better marketing decisions.</p></article></div></div></section>
-<section class="section" id="achievements" aria-labelledby="achievements-title"><div class="wrap"><div class="section-head reveal"><span class="section-label">Teaching</span><h2 id="achievements-title">Achievements</h2></div>
-<div class="card-grid"><article class="card reveal"><h3>Academic excellence</h3><p>Supporting students in applied marketing research and business planning.</p></article><article class="card reveal"><h3>Professional development</h3><p>Developing course materials and practical marketing skills.</p></article><article class="card reveal"><h3>Community engagement</h3><p>Sharing accessible knowledge with students and colleagues.</p></article></div></div></section>
-<section class="section section--wash" id="notes" aria-labelledby="notes-title"><div class="wrap"><div class="section-head reveal"><span class="section-label">Lecture notes</span><h2 id="notes-title">Course materials</h2></div>
-<ul class="notes-list">
-<li><a class="note" href="1.pdf" target="_blank" rel="noopener"><span class="note-num" aria-hidden="true">01</span><span class="note-body"><span class="note-title">Lecture Note One</span><span class="note-meta">PDF document</span></span><span class="note-action">Open →</span></a></li>
-<li><a class="note" href="chapterfive.pdf" target="_blank" rel="noopener"><span class="note-num" aria-hidden="true">02</span><span class="note-body"><span class="note-title">Chapter Five</span><span class="note-meta">PDF document</span></span><span class="note-action">Open →</span></a></li>
-<li><a class="note" href="ChapterEightpm.pdf" target="_blank" rel="noopener"><span class="note-num" aria-hidden="true">03</span><span class="note-body"><span class="note-title">Chapter Eight — Principles of Marketing</span><span class="note-meta">PDF document</span></span><span class="note-action">Open →</span></a></li>
-<li><a class="note" href="CB.pdf" target="_blank" rel="noopener"><span class="note-num" aria-hidden="true">04</span><span class="note-body"><span class="note-title">Consumer Behaviour</span><span class="note-meta">PDF document</span></span><span class="note-action">Open →</span></a></li>
-<li><a class="note" href="Chanelmanaging.pdf" target="_blank" rel="noopener"><span class="note-num" aria-hidden="true">05</span><span class="note-body"><span class="note-title">Channel Management</span><span class="note-meta">PDF document</span></span><span class="note-action">Open →</span></a></li>
-<li><a class="note" href="Price.pdf" target="_blank" rel="noopener"><span class="note-num" aria-hidden="true">06</span><span class="note-body"><span class="note-title">Pricing</span><span class="note-meta">PDF document</span></span><span class="note-action">Open →</span></a></li>
-<li><a class="note" href="AwelGuide.pdf" target="_blank" rel="noopener"><span class="note-num" aria-hidden="true">07</span><span class="note-body"><span class="note-title">Student Study Guide</span><span class="note-meta">PDF document</span></span><span class="note-action">Open →</span></a></li>
-</ul></div></section>
-<section class="section" id="contact" aria-labelledby="contact-title"><div class="wrap"><div class="section-head reveal"><span class="section-label">Contact</span><h2 id="contact-title">Get in touch</h2></div>
-<div class="contact-grid"><div class="contact-card reveal"><h3>Email</h3><p>University and personal addresses.</p><a class="contact-link" href="mailto:Awelahmed@obu.edu.et">Awelahmed@obu.edu.et</a></div><div class="contact-card reveal"><h3>Elsewhere</h3><p>Connect on social platforms.</p><div class="socials"><a class="social" href="https://et.linkedin.com/in/awel-ahmed-6b6851291" target="_blank" rel="noopener">LinkedIn</a><a class="social" href="https://www.facebook.com/awale.smart" target="_blank" rel="noopener">Facebook</a><a class="social" href="https://t.me/Aweawaken" target="_blank" rel="noopener">Telegram</a></div></div></div></div></section>
+
+  <!-- HERO -->
+  <section class="hero" id="home" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="eyebrow">Lecturer &middot; Marketing Management</p>
+        <h1 id="hero-title">Awel Ahmed Yusuf</h1>
+        <p class="hero-role">Marketing Management Lecturer</p>
+        <p class="hero-meta">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>
+            Oda Bultum University
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            Chiro, Oromia, Ethiopia
+          </span>
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#notes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            Browse lecture notes
+          </a>
+          <a class="btn btn-ghost" href="#contact">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="m4 6 8 6 8-6"/></svg>
+            Get in touch
+          </a>
+        </div>
+      </div>
+
+      <div class="portrait">
+        <div class="portrait-frame">
+          <span class="monogram" aria-hidden="true">AA</span>
+          <img src="profile.jpg" alt="Portrait of Awel Ahmed Yusuf" width="290" height="362" loading="lazy" decoding="async" onerror="this.style.display='none'">
+        </div>
+        <span class="portrait-rule" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-label">About</span>
+        <h2 id="about-title">Teaching marketing as a way of thinking</h2>
+        <hr class="rule">
+      </div>
+
+      <div class="about-grid">
+        <div class="about-body reveal">
+          <p>Awel Ahmed Yusuf is a Marketing Management Lecturer at Oda Bultum University in Chiro, Oromia, Ethiopia. He teaches undergraduate students the core of marketing management — how organisations understand customers, position what they offer, and turn that understanding into decisions that hold up in the real market.</p>
+          <p>His teaching centres on three connected areas: consumer behaviour, digital marketing strategy and market research. Rather than treating these as separate subjects, the courses are built so that each one feeds the next — research produces the insight, consumer behaviour explains it, and strategy turns it into action.</p>
+          <p>Course materials are shared openly. The lecture notes on this site are the working documents used in class, made available so students can revisit them before examinations and so colleagues can adapt them for their own teaching.</p>
+
+          <blockquote class="quote">
+            <p>Marketing is not a set of formulas to memorise. It is a discipline of asking better questions about people — what they need, why they choose, and how value travels from a firm to the customer.</p>
+            <footer>Teaching philosophy</footer>
+          </blockquote>
+        </div>
+
+        <aside class="facts reveal" aria-label="Profile summary">
+          <h3>At a glance</h3>
+          <dl>
+            <dt>Position</dt>
+            <dd>Marketing Management Lecturer</dd>
+            <dt>Institution</dt>
+            <dd>Oda Bultum University</dd>
+            <dt>Location</dt>
+            <dd>Chiro, Oromia, Ethiopia</dd>
+            <dt>Teaching areas</dt>
+            <dd>Consumer Behaviour &middot; Digital Marketing Strategy &middot; Market Research</dd>
+            <dt>Course materials</dt>
+            <dd>Seven lecture-note documents, free to download</dd>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSIGHTS -->
+  <section class="section section--wash" id="insights" aria-labelledby="insights-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-label">Insights</span>
+        <h2 id="insights-title">Three areas of focus</h2>
+        <p>The themes that run through the courses, and the questions students are asked to answer by the end of each one.</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.8 1 .8 1.6V16h5.6v-.6c0-.6.3-1.2.8-1.6A6 6 0 0 0 12 3z"/></svg>
+          </div>
+          <h3>Consumer Behavior</h3>
+          <p>How buyers actually decide — the psychological, social and cultural forces behind preference, perception and purchase, and what those forces mean for the marketer who has to act on them.</p>
+          <span class="card-tag">Understanding the buyer</span>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M6.5 12.5l3-3 2.5 2.5 4-4.5"/></svg>
+          </div>
+          <h3>Digital Marketing Strategy</h3>
+          <p>Building a coherent plan across digital channels — audience, message, channel fit and measurement — instead of treating each platform as a separate tactic.</p>
+          <span class="card-tag">Planning the approach</span>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/><path d="M8 10.5h5M10.5 8v5"/></svg>
+          </div>
+          <h3>Market Research</h3>
+          <p>Turning a business question into a research design — sampling, instruments, data collection and interpretation — so that decisions rest on evidence rather than assumption.</p>
+          <span class="card-tag">Finding the evidence</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section class="section" id="achievements" aria-labelledby="achievements-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-label">Achievements</span>
+        <h2 id="achievements-title">Teaching and course development</h2>
+        <hr class="rule">
+      </div>
+
+      <div class="card-grid card-grid--two">
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11.5V17c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5"/></svg>
+          </div>
+          <h3>Lecturing in Marketing Management</h3>
+          <p>Teaching Marketing Management at Oda Bultum University, delivering undergraduate courses across consumer behaviour, digital marketing strategy and market research, and guiding students from theory through to applied coursework.</p>
+          <span class="card-tag">Oda Bultum University</span>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg>
+          </div>
+          <h3>Open course materials</h3>
+          <p>Preparing and publishing a full set of lecture notes for the marketing courses — covering consumer behaviour, channel management, pricing and a student study guide — released openly so students and colleagues can use them freely.</p>
+          <span class="card-tag">Seven published documents</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LECTURE NOTES -->
+  <section class="section section--wash" id="notes" aria-labelledby="notes-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-label">Lecture notes</span>
+        <h2 id="notes-title">Course materials</h2>
+        <p>Downloadable lecture notes for the marketing courses. Each opens as a PDF in a new tab.</p>
+      </div>
+
+      <ul class="notes-list reveal">
+        <li>
+          <a class="note" href="1.pdf" target="_blank" rel="noopener">
+            <span class="note-num" aria-hidden="true">01</span>
+            <span class="note-body">
+              <span class="note-title">Lecture Note One</span>
+              <span class="note-file">1.pdf</span>
+            </span>
+            <span class="note-action">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              Open PDF
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="note" href="chapterfive.pdf" target="_blank" rel="noopener">
+            <span class="note-num" aria-hidden="true">02</span>
+            <span class="note-body">
+              <span class="note-title">Chapter Five</span>
+              <span class="note-file">chapterfive.pdf</span>
+            </span>
+            <span class="note-action">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              Open PDF
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="note" href="ChapterEightpm.pdf" target="_blank" rel="noopener">
+            <span class="note-num" aria-hidden="true">03</span>
+            <span class="note-body">
+              <span class="note-title">Chapter Eight — Product Management</span>
+              <span class="note-file">ChapterEightpm.pdf</span>
+            </span>
+            <span class="note-action">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              Open PDF
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="note" href="CB.pdf" target="_blank" rel="noopener">
+            <span class="note-num" aria-hidden="true">04</span>
+            <span class="note-body">
+              <span class="note-title">Consumer Behaviour</span>
+              <span class="note-file">CB.pdf</span>
+            </span>
+            <span class="note-action">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              Open PDF
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="note" href="Chanelmanaging.pdf" target="_blank" rel="noopener">
+            <span class="note-num" aria-hidden="true">05</span>
+            <span class="note-body">
+              <span class="note-title">Channel Management</span>
+              <span class="note-file">Chanelmanaging.pdf</span>
+            </span>
+            <span class="note-action">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              Open PDF
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="note" href="Price.pdf" target="_blank" rel="noopener">
+            <span class="note-num" aria-hidden="true">06</span>
+            <span class="note-body">
+              <span class="note-title">Pricing</span>
+              <span class="note-file">Price.pdf</span>
+            </span>
+            <span class="note-action">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              Open PDF
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="note" href="AwelGuide.pdf" target="_blank" rel="noopener">
+            <span class="note-num" aria-hidden="true">07</span>
+            <span class="note-body">
+              <span class="note-title">Student Study Guide</span>
+              <span class="note-file">AwelGuide.pdf</span>
+            </span>
+            <span class="note-action">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              Open PDF
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-label">Contact</span>
+        <h2 id="contact-title">Get in touch</h2>
+        <p>For course questions, collaboration on teaching materials, or student enquiries.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card reveal">
+          <h3>Email</h3>
+          <p>University and personal addresses, both monitored.</p>
+          <a class="contact-link" href="mailto:Awelahmed@obu.edu.et">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            Awelahmed@obu.edu.et
+          </a>
+          <a class="contact-link" href="mailto:Awelahmed661@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            Awelahmed661@gmail.com
+          </a>
+        </div>
+
+        <div class="contact-card reveal">
+          <h3>Elsewhere</h3>
+          <p>Follow or connect on social platforms.</p>
+          <div class="socials">
+            <a class="social" href="https://www.linkedin.com/" target="_blank" rel="noopener me" aria-label="LinkedIn profile of Awel Ahmed Yusuf">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9z"/></svg>
+              LinkedIn
+            </a>
+            <a class="social" href="https://www.facebook.com/" target="_blank" rel="noopener me" aria-label="Facebook profile of Awel Ahmed Yusuf">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5h1.65V3.6c-.29-.04-1.27-.12-2.41-.12-2.38 0-4.01 1.45-4.01 4.12v2.3H7.5V13h2.78v8z"/></svg>
+              Facebook
+            </a>
+            <a class="social" href="https://t.me/" target="_blank" rel="noopener me" aria-label="Telegram profile of Awel Ahmed Yusuf">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 4.3 2.9 11.5c-.9.35-.9.86-.16 1.08l4.7 1.47 1.8 5.5c.22.6.11.84.75.84.5 0 .72-.23 1-.5l2.4-2.33 4.98 3.68c.92.5 1.57.24 1.8-.85l3.25-15.3c.33-1.33-.5-1.93-1.82-1.4zM8.3 13.9l10.2-6.4c.5-.3.96-.14.58.2l-8.7 7.85-.34 3.6z"/></svg>
+              Telegram
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
-<footer class="site-footer"><div class="wrap"><div class="footer-inner"><div class="footer-brand"><span class="brand-name">Awel Ahmed Yusuf</span><p>Marketing Management Lecturer at Oda Bultum University.</p></div><p>Oda Bultum University</p></div></div></footer>
-<button class="to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">Awel Ahmed Yusuf</span>
+        <p>Marketing Management Lecturer at Oda Bultum University, Chiro, Oromia, Ethiopia. Teaching consumer behaviour, digital marketing strategy and market research.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="footer-nav">
+          <li><a href="#about">About</a></li>
+          <li><a href="#insights">Insights</a></li>
+          <li><a href="#achievements">Achievements</a></li>
+          <li><a href="#notes">Lecture Notes</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> Awel Ahmed Yusuf. All rights reserved.</span>
+      <span>Oda Bultum University &middot; Chiro, Oromia, Ethiopia</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+</button>
+
 <script>
-(function(){'use strict';var doc=document.documentElement;doc.classList.add('js');var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;var toggle=document.getElementById('navToggle');var links=document.getElementById('navLinks');if(toggle&&links){toggle.addEventListener('click',function(){var open=links.classList.toggle('open');toggle.setAttribute('aria-expanded',open?'true':'false')});}var progress=document.getElementById('progress');var toTop=document.getElementById('toTop');function update(){var y=window.scrollY||doc.scrollTop;var max=doc.scrollHeight-window.innerHeight;progress.style.width=(max>0?(y/max*100):0)+'%';toTop.classList.toggle('visible',y>600);}window.addEventListener('scroll',update,{passive:true});update();toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})});var items=document.querySelectorAll('.reveal');if(reduce||!('IntersectionObserver' in window)){items.forEach(function(el){el.classList.add('in')})}else{var io=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('in');io.unobserve(entry.target)}})},{threshold:.12});items.forEach(function(el){io.observe(el)})}})();
+(function () {
+  'use strict';
+
+  var doc = document.documentElement;
+  doc.classList.add('js');
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- mobile navigation ---- */
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+
+  function closeNav() {
+    if (!links || !toggle) return;
+    links.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open navigation menu');
+  }
+
+  if (toggle && links) {
+    toggle.addEventListener('click', function () {
+      var open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    });
+
+    links.addEventListener('click', function (e) {
+      if (e.target && e.target.tagName === 'A') closeNav();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeNav();
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!links.classList.contains('open')) return;
+      if (links.contains(e.target) || toggle.contains(e.target)) return;
+      closeNav();
+    });
+  }
+
+  /* ---- scroll reveal ---- */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+
+    revealEls.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---- reading progress + back to top ---- */
+  var bar = document.getElementById('progress');
+  var toTop = document.getElementById('toTop');
+  var ticking = false;
+
+  function onScroll() {
+    var y = window.pageYOffset || doc.scrollTop;
+    var h = doc.scrollHeight - window.innerHeight;
+
+    if (bar) bar.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0) + '%';
+    if (toTop) toTop.classList.toggle('is-visible', y > 600);
+
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      window.requestAnimationFrame(onScroll);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  onScroll();
+
+  if (toTop) {
+    toTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  }
+
+  /* ---- scroll spy ---- */
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  var navAnchors = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+
+  if ('IntersectionObserver' in window && sections.length) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var id = entry.target.getAttribute('id');
+        navAnchors.forEach(function (a) {
+          var match = a.getAttribute('href') === '#' + id;
+          if (match) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+
+    sections.forEach(function (s) { spy.observe(s); });
+  }
+
+  /* ---- footer year ---- */
+  var yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+})();
 </script>
 </body>
 </html>
